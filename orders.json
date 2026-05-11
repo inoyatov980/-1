@@ -1,0 +1,31 @@
+[
+  {
+    "customer_name": "список элементов/второй экран",
+    "customer_phone": "89003624082",
+    "customer_address": "wh",
+    "delivery_time": "w",
+    "items": {
+      "8": 1
+    },
+    "total": 210,
+    "timestamp": "2026-05-07 15:24:25",
+    "status": "новый",
+    "id": 1
+  },
+  {
+    "customer_name": "список элементов/второй экран",
+    "customer_phone": "89003624082",
+    "customer_address": "wh",
+    "delivery_time": "w",
+    "items": {
+      "1": 1,
+      "2": 1,
+      "4": 1,
+      "7": 1
+    },
+    "total": 1410,
+    "timestamp": "2026-05-07 15:25:41",
+    "status": "новый",
+    "id": 2
+  }
+]

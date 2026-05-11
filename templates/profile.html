@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Доставка еды</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        header { background: #ff6b35; color: white; padding: 15px 0; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        a { color: white; text-decoration: none; }
+        .container { max-width: 500px; margin: 50px auto; padding: 0 20px; }
+        .profile-card { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; margin-bottom: 20px; color: #333; }
+        .info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .info p { margin: 10px 0; }
+        label { font-weight: bold; display: block; margin: 15px 0 5px; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 16px; }
+        textarea { min-height: 80px; }
+        button { width: 100%; padding: 12px; background: #ff6b35; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px; }
+        button:hover { background: #e55a2b; }
+        .alert { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .alert-success { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>👤 Мой профиль</h1>
+            <a href="{{ url_for('index') }}">← На главную</a>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="profile-card">
+            <h2>Профиль пользователя</h2>
+            <div class="info">
+                <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Дата регистрации:</strong> {{ user.created_at.strftime('%d.%m.%Y') if user.created_at else 'Не указано' }}</p>
+            </div>
+            <form method="POST">
+                <label>📞 Телефон:</label>
+                <input type="tel" name="phone" value="{{ user.phone or '' }}" placeholder="+7 (XXX) XXX-XX-XX">
+                <label>🏠 Адрес доставки:</label>
+                <textarea name="address" placeholder="Ваш адрес для доставки">{{ user.address or '' }}</textarea>
+                <button type="submit">💾 Сохранить изменения</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

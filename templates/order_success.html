@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ оформлен - Доставка еды</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>🍕 Доставка вкусной еды</h1>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="success-message">
+                <h2>✅ Заказ успешно оформлен!</h2>
+                <p>Номер заказа: #{{ order.id }}</p>
+                <p>На сумму: {{ order.total }} ₽</p>
+                <p>Мы свяжемся с вами в ближайшее время для подтверждения заказа.</p>
+
+                <div class="order-details">
+                    <h3>Детали заказа:</h3>
+                    <p><strong>Имя:</strong> {{ order.customer_name }}</p>
+                    <p><strong>Телефон:</strong> {{ order.customer_phone }}</p>
+                    <p><strong>Адрес:</strong> {{ order.customer_address }}</p>
+                </div>
+
+                <a href="{{ url_for('index') }}" class="btn-primary">Вернуться на главную</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

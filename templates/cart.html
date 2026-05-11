@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Доставка еды</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        header { background: #ff6b35; color: white; padding: 15px 0; }
+        .header-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-size: 24px; }
+        a { color: white; text-decoration: none; }
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 20px; }
+        .cart-table { width: 100%; background: white; border-collapse: collapse; border-radius: 10px; overflow: hidden; }
+        .cart-table th, .cart-table td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        .cart-table th { background: #f8f9fa; }
+        .qty-btn { display: inline-block; width: 30px; text-align: center; background: #f0f0f0; text-decoration: none; color: #333; margin: 0 5px; border-radius: 5px; }
+        .remove-btn { color: #dc3545; text-decoration: none; }
+        .promo-form { margin: 20px 0; display: flex; gap: 10px; }
+        .promo-form input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .promo-form button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .cart-summary { text-align: right; margin-top: 20px; padding: 20px; background: white; border-radius: 10px; }
+        .cart-summary h2, .cart-summary h3 { margin: 10px 0; }
+        .discount { color: #28a745; }
+        .btn { display: inline-block; padding: 12px 25px; text-decoration: none; border-radius: 5px; margin-left: 10px; }
+        .btn-primary { background: #ff6b35; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .empty-cart { text-align: center; padding: 50px; background: white; border-radius: 10px; }
+        .promo-applied { background: #d4edda; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        @media (max-width: 768px) { .cart-table { font-size: 12px; } .cart-table th, .cart-table td { padding: 8px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1>🛒 Корзина</h1>
+            <a href="{{ url_for('index') }}">← На главную</a>
+        </div>
+    </header>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" style="padding:10px; margin:10px 0; border-radius:5px;">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if cart_items %}
+            <table class="cart-table">
+                <thead>
+                    <tr><th>Товар</th><th>Цена</th><th>Кол-во</th><th>Сумма</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td>{{ item.name }}</td>
+                        <td>{{ item.price }} ₽</td>
+                        <td>
+                            <a href="{{ url_for('decrease_cart', item_id=item.id) }}" class="qty-btn">−</a>
+                            {{ item.quantity }}
+                            <a href="{{ url_for('add_to_cart', item_id=item.id) }}" class="qty-btn">+</a>
+                        </td>
+                        <td>{{ item.subtotal }} ₽</td>
+                        <td><a href="{{ url_for('remove_from_cart', item_id=item.id) }}" class="remove-btn">❌ Удалить</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if promo_code %}
+                <div class="promo-applied">🏷️ Промокод: <strong>{{ promo_code }}</strong> <a href="{{ url_for('remove_promo') }}">[Убрать]</a></div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('apply_promo') }}" class="promo-form">
+                <input type="text" name="promo_code" placeholder="Введите промокод (WELCOME10, SPECIAL20, FREEDELIVERY)">
+                <button type="submit">Применить</button>
+            </form>
+
+            <div class="cart-summary">
+                <h3>Сумма: {{ total }} ₽</h3>
+                {% if discount > 0 %}
+                    <h3 class="discount">Скидка: -{{ discount }} ₽</h3>
+                    <h2>Итого: {{ final_total }} ₽</h2>
+                {% else %}
+                    <h2>Итого: {{ total }} ₽</h2>
+                {% endif %}
+                <div>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Продолжить покупки</a>
+                    {% if current_user %}
+                        <a href="{{ url_for('checkout') }}" class="btn btn-success">✅ Оформить заказ</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary">🔑 Войдите для оформления</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-cart">
+                <p>🛒 Ваша корзина пуста</p><br>
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Перейти к меню</a>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
